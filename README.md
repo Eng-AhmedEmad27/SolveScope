@@ -80,19 +80,16 @@ streamlit run app.py
 
 ---
 
-## Deploying to Streamlit Community Cloud (e.g., with Neon PostgreSQL)
+## Deploying to Streamlit Community Cloud (Neon PostgreSQL)
 
-1. Provision a cloud PostgreSQL database (such as **Neon**) and copy your `DATABASE_URL` into `.env` locally (never commit `.env`), then apply [warehouse_schema.sql](warehouse_schema.sql), [auth_schema.sql](auth_schema.sql), and run `python Pipelines.py`.
-2. Push this repository to GitHub (`.streamlit/secrets.toml` and `.env` are excluded via `.gitignore`).
-3. Create a new app on **Streamlit Community Cloud** pointing to `app.py`.
-4. Open **App Settings -> Secrets** and paste your credentials matching `.streamlit/secrets.toml.example`:
+The app initializes its warehouse and authentication tables on startup. To publish it:
+
+1. In Streamlit Community Cloud, create an app from `Eng-AhmedEmad27/SolveScope`, branch `streamlit-deploy`, main file `app.py`.
+2. In **App settings -> Secrets**, add the Neon connection string without sharing it in chat or committing it:
    ```toml
    [postgres]
-   PGHOST = "your-neon-host.neon.tech"
-   PGPORT = 5432
-   PGDATABASE = "solvescope_dw"
-   PGUSER = "your_user"
-   PGPASSWORD = "your_password"
-   PGSSLMODE = "require"
+   DATABASE_URL = "postgresql://USER:PASSWORD@HOST.neon.tech/DATABASE?sslmode=require"
    ```
-   *(Alternatively, provide `DATABASE_URL = "postgresql://..."` under `[postgres]`.)*
+3. Deploy. Streamlit will provide a persistent `*.streamlit.app` URL and redeploy this app when the branch is updated.
+
+The local `.streamlit/secrets.toml` and `.env` files are excluded from Git. Never place real database credentials in an example file or commit.
