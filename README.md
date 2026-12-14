@@ -4,7 +4,7 @@ Here is the complete overview of our DEPI graduation project, SolveScope, coveri
 
 ---
 
-# **1. PROJECT OVERVIEW — SOLVESCOPE**
+# **1. PROJECT OVERVIEW**
 
 **SolveScope** is a structured PostgreSQL (Neon) data warehouse and interactive Streamlit analytics platform for **ECPC Finals (2022–2026)**. It unifies problem metadata, difficulty ratings, algorithmic topic tags, and contest statistics in one place, transparently separates `actual_official` ratings from `imputed` ratings, and provides user progress tracking alongside an admin dashboard.
 
