@@ -1,4 +1,4 @@
-Assalamu Alaikum wa Rahmatullahi wa Barakatuh,
+#**Solve Scope**
 
 Here is the complete overview of our DEPI graduation project, SolveScope, covering the project idea, presentation and execution plan, architecture diagram, team roles in our exact speaking order, and project links.
 
