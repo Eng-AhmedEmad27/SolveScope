@@ -17,25 +17,20 @@ Here is the complete overview of our DEPI graduation project, SolveScope, coveri
 
 # **2. ARCHITECTURE & DATA FLOW DIAGRAM**
 
-[1. Data Sourcing & Cleaning]
-ECPC Finals Archives (2022–2026) -> Cleaned CSVs & 11 Binary Topic Flags
-|
-v
-[2. ETL Pipeline & Audit Logs]
-Extract & Validate -> Transform & SHA-256 Hash -> Batch Upsert (ON CONFLICT)
-Atomic Transactions + Auto Rollback + Logged in etl_run_log
-|
-v
-[3. Star Schema Warehouse — Neon PostgreSQL]
-Dimensions: dim_contest, dim_problem, dim_topic
-Bridge (M:N): bridge_problem_topic
-Facts & Views: fact_contest_statistics, fact_problems
-Auth & Progress: app_users (PBKDF2-SHA256), user_problem_progress
-|
-v
-[4. Full-Stack Web App — Streamlit & Altair]
-Pages: Main | Catalog/Explore | Analytics | Profile | Login/Register | Admin Dashboard
-@st.cache_data TTL Caching + Instant Cache Clear + Atomic Problem Add
+Stage 1 — Data Sourcing & Cleaning:
+ECPC Finals archives (2022–2026) are collected and cleaned into master and topic CSV files with 11 binary topic flags and transparent rating source tracking.
+
+Stage 2 — ETL Pipeline & Audit Logs:
+Extract and validate source CSVs, transform and generate deterministic SHA-256 row hashes, perform idempotent batch upserts via ON CONFLICT and execute_batch inside atomic transactions with automatic rollback on failure, and record every run in etl_run_log.
+
+Stage 3 — Star Schema Warehouse (Neon PostgreSQL):
+Dimensions: dim_contest, dim_problem, dim_topic.
+Bridge (Many-to-Many): bridge_problem_topic.
+Facts & Views: fact_contest_statistics and fact_problems.
+Auth & Progress: app_users (PBKDF2-HMAC-SHA256) and user_problem_progress.
+
+Stage 4 — Full-Stack Web App (Streamlit & Altair):
+Multi-page interface (Main, Catalog/Explore, Analytics, Profile, Login/Register, Admin Dashboard) with @st.cache_data TTL caching, instant cache invalidation after writes, and atomic problem insertion with contest stats refresh.
 --
 
 # **3. PRESENTATION & EXECUTION FLOW (SPEAKING ORDER)**
