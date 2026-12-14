@@ -31,6 +31,7 @@ Auth & Progress: app_users (PBKDF2-HMAC-SHA256) and user_problem_progress.
 
 Stage 4 — Full-Stack Web App (Streamlit & Altair):
 Multi-page interface (Main, Catalog/Explore, Analytics, Profile, Login/Register, Admin Dashboard) with @st.cache_data TTL caching, instant cache invalidation after writes, and atomic problem insertion with contest stats refresh.
+
 --
 
 # **3. PRESENTATION & EXECUTION FLOW (SPEAKING ORDER)**
