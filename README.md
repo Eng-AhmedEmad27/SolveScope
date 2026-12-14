@@ -58,4 +58,4 @@ Multi-page interface (Main, Catalog/Explore, Analytics, Profile, Login/Register,
 # **5. PROJECT LINKS**
 
 * **Live App:** https://solvescope-s9e9qbehfg8b3efw65yhaw.streamlit.app/
-* **GitHub:** https://github.com/Eng-AhmedEmad27/SolveScope[cite: 60, 62, 63]
+* **GitHub:** https://github.com/Eng-AhmedEmad27/SolveScope
