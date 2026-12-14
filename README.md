@@ -17,36 +17,25 @@ Here is the complete overview of our DEPI graduation project, SolveScope, coveri
 
 # **2. ARCHITECTURE & DATA FLOW DIAGRAM**
 
-
-+-------------------------------------------------------------------+
-|                  1. DATA SOURCING & CLEANING                     |
-| ECPC Finals Archives (2022-2026) -> Cleaned CSVs & 11 Topic Flags |
-+---------------------------------+---------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|                 2. ETL PIPELINE & AUDIT LOGS                      |
-| Extract & Validate -> Transform & SHA-256 Hash -> Batch Upsert  |
-|      Atomic Transactions + Auto Rollback + etl_run_log          |
-+---------------------------------+---------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|            3. STAR SCHEMA WAREHOUSE (NEON POSTGRESQL)             |
-| Dimensions: dim_contest, dim_problem, dim_topic                   |
-| Bridge (M:N): bridge_problem_topic                                |
-| Facts & Views: fact_contest_statistics, fact_problems             |
-| Auth & Progress: app_users (PBKDF2-SHA256), user_problem_progress |
-+---------------------------------+---------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|            4. FULL-STACK WEB APP (STREAMLIT & ALTAIR)             |
-| Main | Catalog/Explore | Analytics | Profile | Auth | Admin Dash  |
-| @st.cache_data TTL Caching + Instant Invalidation + Atomic Add    |
-+-------------------------------------------------------------------+
-[cite: 42, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56]
-
+[1. Data Sourcing & Cleaning]
+ECPC Finals Archives (2022–2026) -> Cleaned CSVs & 11 Binary Topic Flags
+|
+v
+[2. ETL Pipeline & Audit Logs]
+Extract & Validate -> Transform & SHA-256 Hash -> Batch Upsert (ON CONFLICT)
+Atomic Transactions + Auto Rollback + Logged in etl_run_log
+|
+v
+[3. Star Schema Warehouse — Neon PostgreSQL]
+Dimensions: dim_contest, dim_problem, dim_topic
+Bridge (M:N): bridge_problem_topic
+Facts & Views: fact_contest_statistics, fact_problems
+Auth & Progress: app_users (PBKDF2-SHA256), user_problem_progress
+|
+v
+[4. Full-Stack Web App — Streamlit & Altair]
+Pages: Main | Catalog/Explore | Analytics | Profile | Login/Register | Admin Dashboard
+@st.cache_data TTL Caching + Instant Cache Clear + Atomic Problem Add
 --
 
 # **3. PRESENTATION & EXECUTION FLOW (SPEAKING ORDER)**
